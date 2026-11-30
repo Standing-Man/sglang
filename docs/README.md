@@ -60,6 +60,8 @@ mint update         # Update the CLI
 
 We welcome contributions! Whether you want to add a recipe for a new model, improve existing docs, or fix a typo — PRs are appreciated.
 
+For guidance on setting up a development container, benchmarking SGLang, or evaluating a new model, see the [Developer Guide](docs/developer_guide/overview.mdx).
+
 ### Quick edit (GitHub)
 
 1. Navigate to the file you want to edit on GitHub
@@ -107,13 +109,13 @@ template → wire up the nav/card → validate → fill in measured benchmarks. 
 
 **The files it creates / edits — using DeepSeek-V4 as the example:**
 
-| File | Purpose |
-|---|---|
-| `src/snippets/configs/deepseek-ai/deepseek-v4.jsx` | Per-model config: `supportedHardware`, `variants`, `quantizations`, `strategies`, the `cells[]` deploy matrix (verified env + flags per `hw × variant × quant × strategy × nodes`), and `playgroundFeatures`. |
-| `src/snippets/configs/deepseek-ai/deepseek-v4-benchmarks.jsx` | One entry per cell with measured speed/accuracy + the `sglang_version` it ran on. Optional — skip until you have numbers. |
-| `cookbook/autoregressive/DeepSeek/DeepSeek-V4.mdx` | The page: imports the engines + config, renders `<Deployment>` / `<Playground>`, and adds prose (intro + specs + license, config tips, advanced usage). |
-| `docs.json` | Nav entry under Cookbook → category → vendor. |
-| `cookbook/autoregressive/intro.mdx` | Vendor `<Card>` on the category homepage. |
+| File                                                          | Purpose                                                                                                                                                                                                       |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/snippets/configs/deepseek-ai/deepseek-v4.jsx`            | Per-model config: `supportedHardware`, `variants`, `quantizations`, `strategies`, the `cells[]` deploy matrix (verified env + flags per `hw × variant × quant × strategy × nodes`), and `playgroundFeatures`. |
+| `src/snippets/configs/deepseek-ai/deepseek-v4-benchmarks.jsx` | One entry per cell with measured speed/accuracy + the `sglang_version` it ran on. Optional — skip until you have numbers.                                                                                     |
+| `cookbook/autoregressive/DeepSeek/DeepSeek-V4.mdx`            | The page: imports the engines + config, renders `<Deployment>` / `<Playground>`, and adds prose (intro + specs + license, config tips, advanced usage).                                                       |
+| `docs.json`                                                   | Nav entry under Cookbook → category → vendor.                                                                                                                                                                 |
+| `cookbook/autoregressive/intro.mdx`                           | Vendor `<Card>` on the category homepage.                                                                                                                                                                     |
 
 Note the two folder conventions: under `configs/` the folder is the **HuggingFace org**
 (`deepseek-ai`); under `cookbook/` it's the **display vendor** (`DeepSeek`). The page wires
