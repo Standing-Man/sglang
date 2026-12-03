@@ -19,8 +19,19 @@
     "forwardPorts": [],
     "runArgs": [
         "--gpus",
-        "all"
+        "all",
+        // Share the host network to reach the proxy on the host's loopback address.
+        "--network=host"
     ],
+    // Set both forms for tools that read different proxy variable names.
+    "containerEnv": {
+        "http_proxy": "http://127.0.0.1:7897",
+        "https_proxy": "http://127.0.0.1:7897",
+        "HTTP_PROXY": "http://127.0.0.1:7897",
+        "HTTPS_PROXY": "http://127.0.0.1:7897",
+        "no_proxy": "localhost,127.0.0.1,::1",
+        "NO_PROXY": "localhost,127.0.0.1,::1"
+    },
     // The two lines below ensures that your local changes in the sglang
     // repo is automatically synced to the sglang pip package installed
     // in the dev docker container. You can remove / comment out these
